@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Renowacji Klasyków — Jakub Pazdur</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 14px 12px 36px;
+      background-color: #0b0b0d;
+      color: #f4f4f6;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.4;
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .box {
+      background-color: #151519;
+      border: 1px solid #d4af37;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      display: inline-block;
+      background-color: #26200d;
+      color: #f2c94c;
+      border: 1px solid #d4af37;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .autor-linia {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: #f2c94c;
+      font-weight: bold;
+    }
+
+    h1 {
+      margin: 8px 0 6px;
+      font-size: 22px;
+      color: #f2c94c;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      color: #f2c94c;
+    }
+
+    p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #d4d4d8;
+    }
+
+    .suma-duza {
+      font-size: 30px;
+      font-weight: bold;
+      color: #f2c94c;
+      margin: 4px 0 10px;
+    }
+
+    .siatka-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .kafelek {
+      background-color: #0e0e11;
+      border: 1px solid #2e2e36;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .kafelek span {
+      display: block;
+      font-size: 11px;
+      color: #a1a1aa;
+    }
+
+    .kafelek strong {
+      font-size: 14px;
+      color: #ffffff;
+    }
+
+    .siatka-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: #b4b4bc;
+      margin-bottom: 4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid #3a3a44;
+      background-color: #0b0b0d;
+      color: #ffffff;
+      font-size: 14px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .pasek-tlo {
+      height: 10px;
+      background-color: #27272a;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 6px;
+    }
+
+    .pasek-stan {
+      height: 100%;
+      width: 0%;
+      background-color: #f2c94c;
+    }
+
+    .przyciski {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #d4af37;
+      background-color: #222229;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button.zlty {
+      background-color: #f2c94c;
+      color: #0b0b0d;
+      border-color: #f2c94c;
+    }
+
+    button.czerwony {
+      background-color: #2a1215;
+      color: #fda4af;
+      border-color: #ef4444;
+    }
+
+    .zakladki {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .zakladki button.aktywna {
+      background-color: #f2c94c;
+      color: #0b0b0d;
+    }
+
+    .czesc {
+      background-color: #151519;
+      border: 1px solid #2e2e36;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 8px;
+    }
+
+    .czesc.wybrana {
+      border-color: #f2c94c;
+      background-color: #1c1910;
+    }
+
+    .czesc-gora {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .czesc-gora input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .czesc-nazwa {
+      font-weight: bold;
+      font-size: 14.5px;
+      color: #ffffff;
+    }
+
+    .czesc-info {
+      font-size: 11.5px;
+      color: #e5be49;
+      margin-top: 3px;
+    }
+
+    .czesc-dol {
+      display: grid;
+      grid-template-columns: 115px 95px 1fr;
+      gap: 8px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .link-gmoto {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background-color: #26200d;
+      color: #f2c94c;
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .ukryte {
+      display: none;
+    }
+
+    @media (max-width: 520px) {
+      .siatka-3, .siatka-2, .czesc-dol {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="box">
+      <span class="tag">Black &amp; Gold • Klasyki</span>
+      <h1>Kalkulator Renowacji Motocykli</h1>
+      <p>
+        Mam 15 lat i stworzyłem ten kalkulator z myślą o wszystkich motocyklistach –
+        zarówno tych, którzy dopiero zastanawiają się nad zakupem starego motocykla,
+        jak i tych, którzy już mają swój sprzęt i chcą policzyć, ile realnie wyniesie renowacja.
+      </p>
+      <div class="autor-linia">Autor projektu: Jakub Pazdur</div>
+    </div>
+
+    <div class="box">
+      <label>Szacowany koszt całkowity (<span id="etykietaModel">Motor</span>)</label>
+      <div class="suma-duza" id="sumaCalkowita">0 zł</div>
+
+      <div class="siatka-3">
+        <div class="kafelek">
+          <span>Części</span>
+          <strong id="sumaCzesci">0 zł</strong>
+        </div>
+        <div class="kafelek">
+          <span>Dodatki / kwity</span>
+          <strong id="sumaDodatkow">0 zł</strong>
+        </div>
+        <div class="kafelek">
+          <span>Wybrane pozycje</span>
+          <strong id="liczbaWybranych">0</strong>
+        </div>
+      </div>
+
+      <div class="siatka-2" style="align-items: end; margin-bottom: 4px;">
+        <div>
+          <label for="budzetInput">Twój budżet (zł)</label>
+          <input type="number" id="budzetInput" min="0" step="50" placeholder="np. 3000" />
+        </div>
+        <div>
+          <span id="budzetInfo" style="font-size: 12.5px; color: #e5be49;">Wpisz budżet, aby policzyć limit</span>
+        </div>
+      </div>
+      <div class="pasek-tlo"><div class="pasek-stan" id="pasekBudzetu"></div></div>
+
+      <div class="przyciski">
+        <button type="button" class="zlty" id="kopiujBtn">Kopiuj podsumowanie</button>
+        <button type="button" class="czerwony" id="resetBtn">Resetuj</button>
+      </div>
+    </div>
+
+    <div class="zakladki">
+      <button type="button" class="aktywna" data-pokaz="sekcjaCzesci">Części</button>
+      <button type="button" data-pokaz="sekcjaDodatki">Dodatki i rejestracja</button>
+      <button type="button" data-pokaz="sekcjaNarzedzia">Notatki i 2T</button>
+    </div>
+
+    <div id="sekcjaCzesci">
+      <div class="box">
+        <h2>Model i filtry</h2>
+        <div class="siatka-2">
+          <div>
+            <label for="wyborModelu">Model / motor</label>
+            <select id="wyborModelu"></select>
+          </div>
+          <div>
+            <label for="wyborKategorii">Kategoria</label>
+            <select id="wyborKategorii">
+              <option value="all">Wszystkie kategorie</option>
+              <option value="silnik i zasilanie">silnik i zasilanie</option>
+              <option value="zapłon i elektryka">zapłon i elektryka</option>
+              <option value="zawieszenie i koła">zawieszenie i koła</option>
+              <option value="nadwozie/blacha">nadwozie/blacha</option>
+              <option value="eksploatacja/drobiazgi">eksploatacja/drobiazgi</option>
+            </select>
+          </div>
+        </div>
+        <div class="siatka-2">
+          <div>
+            <label for="szukajInput">Szukaj po nazwie</label>
+            <input type="text" id="szukajInput" placeholder="np. tłok, gaźnik, linka, szczęki" />
+          </div>
+          <div>
+            <label for="sortSelect">Sortowanie</label>
+            <select id="sortSelect">
+              <option value="default">Domyślne</option>
+              <option value="asc">Od najtańszej</option>
+              <option value="desc">Od najdroższej</option>
+              <option value="az">Alfabetycznie (A-Z)</option>
+            </select>
+          </div>
+        </div>
+        <label style="display: inline-flex; align-items: center; gap: 8px; color: #ffffff; margin: 4px 0 0; cursor: pointer;">
+          <input type="checkbox" id="tylkoWybraneCheck" style="width: 17px; height: 17px;" />
+          <span>Tylko wybrane</span>
+        </label>
+      </div>
+
+      <div id="listaCzesci"></div>
+
+      <div class="box" style="margin-top: 12px;">
+        <h2>Dodaj własną część (opcjonalnie)</h2>
+        <div class="siatka-2">
+          <div>
+            <label for="wlasnaNazwa">Nazwa</label>
+            <input type="text" id="wlasnaNazwa" placeholder="np. Wał po regeneracji" />
+          </div>
+          <div>
+            <label for="wlasnaCena">Cena (zł)</label>
+            <input type="number" id="wlasnaCena" min="0" placeholder="np. 250" />
+          </div>
+        </div>
+        <div class="siatka-2">
+          <div>
+            <label for="wlasnaKat">Kategoria</label>
+            <select id="wlasnaKat">
+              <option value="silnik i zasilanie">silnik i zasilanie</option>
+              <option value="zapłon i elektryka">zapłon i elektryka</option>
+              <option value="zawieszenie i koła">zawieszenie i koła</option>
+              <option value="nadwozie/blacha">nadwozie/blacha</option>
+              <option value="eksploatacja/drobiazgi">eksploatacja/drobiazgi</option>
+            </select>
+          </div>
+          <div>
+            <label for="wlasnyStan">Stan / typ</label>
+            <select id="wlasnyStan">
+              <option value="nowy zamiennik">nowy zamiennik</option>
+              <option value="oryginał / regeneracja">oryginał / regeneracja</option>
+              <option value="używka">używka</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" class="zlty" id="dodajWlasnaBtn" style="width: 100%;">+ Dodaj część</button>
+      </div>
+    </div>
+
+    <div id="sekcjaDodatki" class="box ukryte">
+      <h2>Dodatki, lakier, wysyłki i rejestracja</h2>
+      <div class="siatka-2">
+        <div>
+          <label for="kosztRejestracji">Rejestracja / dokumenty / żółte tablice (zł)</label>
+          <input type="number" id="kosztRejestracji" min="0" step="10" placeholder="0" />
+        </div>
+        <div>
+          <label for="kosztLakieru">Lakierowanie / malowanie proszkowe (zł)</label>
+          <input type="number" id="kosztLakieru" min="0" step="10" placeholder="0" />
+        </div>
+      </div>
+      <div class="siatka-2">
+        <div>
+          <label for="kosztWysylek">Wysyłki i kurierzy (zł)</label>
+          <input type="number" id="kosztWysylek" min="0" step="10" placeholder="0" />
+        </div>
+        <div>
+          <label for="kosztInne">Szlif / regeneracja / drobiazgi (zł)</label>
+          <input type="number" id="kosztInne" min="0" step="10" placeholder="0" />
+        </div>
+      </div>
+    </div>
+
+    <div id="sekcjaNarzedzia" class="ukryte">
+      <div class="box">
+        <h2>Notatki do projektu</h2>
+        <label for="notatkiInput">Numery katalogowe, ustawienia gaźnika, stan ramy, kolor...</label>
+        <textarea id="notatkiInput" rows="5" placeholder="np. Poziom paliwa, zapłon, kod lakieru..."></textarea>
+      </div>
+
+      <div class="box">
+        <h2>Kalkulator mieszanki 2T</h2>
+        <div class="siatka-2">
+          <div>
+            <label for="litryBenzyny">Benzyna (litry)</label>
+            <input type="number" id="litryBenzyny" min="0.5" step="0.5" value="5" />
+          </div>
+          <div>
+            <label for="proporcjaOlej">Proporcja oleju</label>
+            <select id="proporcjaOlej">
+              <option value="25">1:25</option>
+              <option value="30" selected>1:30</option>
+              <option value="50">1:50</option>
+            </select>
+          </div>
+        </div>
+        <p id="wynikMieszanki" style="color: #f2c94c; font-weight: bold;">Potrzeba: 167 ml oleju</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const KLUCZ = "renowacja_klasykow_v5";
+
+    const PODSTAWOWE_CZESCI = [
+      { suffix: "tlok", nazwa: "Tłok kompletny z pierścieniami i sworzniem", kat: "silnik i zasilanie", stan: "nowy zamiennik", cena: 75 },
+      { suffix: "cyl", nazwa: "Cylinder", kat: "silnik i zasilanie", stan: "oryginał / regeneracja", cena: 190 },
+      { suffix: "wal", nazwa: "Wał korbowy", kat: "silnik i zasilanie", stan: "oryginał / regeneracja", cena: 260 },
+      { suffix: "lozyska", nazwa: "Łożyska i uszczelniacze silnika", kat: "silnik i zasilanie", stan: "nowy zamiennik", cena: 120 },
+      { suffix: "uszczelki", nazwa: "Komplet uszczelek silnika", kat: "silnik i zasilanie", stan: "nowy zamiennik", cena: 35 },
+      { suffix: "gaznik", nazwa: "Gaźnik", kat: "silnik i zasilanie", stan: "oryginał / regeneracja", cena: 210 },
+      { suffix: "filtr", nazwa: "Filtr powietrza / króciec ssący", kat: "silnik i zasilanie", stan: "nowy zamiennik", cena: 45 },
+      { suffix: "zaplon", nazwa: "Zapłon / cewki / przerywacz / kondensator", kat: "zapłon i elektryka", stan: "nowy zamiennik", cena: 135 },
+      { suffix: "swieca", nazwa: "Świeca zapłonowa + fajka", kat: "zapłon i elektryka", stan: "nowy zamiennik", cena: 25 },
+      { suffix: "wiazka", nazwa: "Wiązka elektryczna + stacyjka", kat: "zapłon i elektryka", stan: "nowy zamiennik", cena: 150 },
+      { suffix: "lampy", nazwa: "Lampa przód / tył / przełączniki / aku", kat: "zapłon i elektryka", stan: "nowy zamiennik", cena: 140 },
+      { suffix: "opony", nazwa: "Opony + dętki + fartuchy", kat: "zawieszenie i koła", stan: "nowy zamiennik", cena: 240 },
+      { suffix: "hamulce", nazwa: "Szczęki / klocki hamulcowe", kat: "zawieszenie i koła", stan: "nowy zamiennik", cena: 60 },
+      { suffix: "zawieszenie", nazwa: "Amortyzatory / tuleje wahacza / lagi", kat: "zawieszenie i koła", stan: "nowy zamiennik", cena: 185 },
+      { suffix: "wydech", nazwa: "Tłumik + kolanko wydechowe", kat: "nadwozie/blacha", stan: "nowy zamiennik", cena: 220 },
+      { suffix: "kanapa", nazwa: "Kanapa / pokrowiec siedzenia", kat: "nadwozie/blacha", stan: "oryginał / regeneracja", cena: 95 },
+      { suffix: "blachy", nazwa: "Błotniki / osłony / bak / lusterka", kat: "nadwozie/blacha", stan: "używka", cena: 240 },
+      { suffix: "linki", nazwa: "Komplet linek (gaz, sprzęgło, hamulec)", kat: "eksploatacja/drobiazgi", stan: "nowy zamiennik", cena: 68 },
+      { suffix: "naped", nazwa: "Napęd (łańcuch + zębatki)", kat: "eksploatacja/drobiazgi", stan: "nowy zamiennik", cena: 85 },
+      { suffix: "oleje", nazwa: "Olej do skrzyni / olej 2T / chemia", kat: "eksploatacja/drobiazgi", stan: "nowy zamiennik", cena: 70 }
+    ];
+
+    const KOREKTY_MODELI = {
+      "Motor": {},
+      "WSK 125": {
+        tlok: { cena: 65 },
+        cyl: { nazwa: "Cylinder WSK 125", cena: 180 },
+        wal: { nazwa: "Wał korbowy S01", cena: 270 },
+        gaznik: { nazwa: "Gaźnik WSK 125 (kompletny / regeneracja)", cena: 240 },
+        opony: { nazwa: "Opony + dętki 18\" (przód/tył)", cena: 270 },
+        wydech: { nazwa: "Tłumik + kolanko WSK 125", cena: 290 }
+      },
+      "Romet Ogar 205": {
+        tlok: { nazwa: "Tłok kompletny 023", cena: 60 },
+        cyl: { nazwa: "Cylinder + głowica 023", cena: 175 },
+        zaplon: { nazwa: "Zapłon platynkowy / cewka butelkowa", cena: 110 },
+        opony: { nazwa: "Opony + dętki 16\" + fartuchy", cena: 220 },
+        wydech: { nazwa: "Tłumik + kolanko Ogar 205", cena: 140 }
+      },
+      "Romet Ogar 200": {
+        tlok: { nazwa: "Tłok z pierścieniami (Jawa 223)", cena: 70 },
+        cyl: { nazwa: "Cylinder Jawa 223", cena: 185 },
+        gaznik: { nazwa: "Gaźnik + króciec ssący Ogar 200", cena: 190 },
+        opony: { nazwa: "Opony + dętki 16\"", cena: 215 }
+      },
+      "Jawa Mustang": {
+        gaznik: { nazwa: "Gaźnik Jikov + filtr", cena: 170 },
+        opony: { nazwa: "Opony + dętki 16\"", cena: 215 },
+        wydech: { nazwa: "Tłumik / kolanko Jawa Mustang", cena: 185 }
+      },
+      "Jawa 50 \"Pancerka\"": {
+        cyl: { nazwa: "Cylinder + tłok Jawa 50", cena: 175 },
+        blachy: { nazwa: "Osłony / błotniki / elementy nadwozia", cena: 310 }
+      },
+      "Simson S51": {
+        cyl: { nazwa: "Cylinder 50/60 cm³ + tłok + głowica", cena: 260 },
+        wal: { nazwa: "Wał korbowy S51 + łożyska", cena: 290 },
+        zaplon: { nazwa: "Zapłon + regulator napięcia S51", cena: 220 },
+        zawieszenie: { nazwa: "Lagi przód + tuleje + amortyzatory", cena: 320 },
+        wydech: { nazwa: "Układ wydechowy kompletny S51", cena: 230 }
+      },
+      "MZ ETZ": {
+        tlok: { nazwa: "Tłok kompletny MZ ETZ", cena: 165 },
+        gaznik: { nazwa: "Gaźnik BVF / zestaw naprawczy", cena: 250 },
+        lampy: { nazwa: "Regulator napięcia, przerywacz, akumulator", cena: 240 },
+        opony: { nazwa: "Opony + dętki MZ ETZ", cena: 360 },
+        wydech: { nazwa: "Tłumik + kolanko MZ ETZ", cena: 350 }
+      }
+    };
+
+    function czescDlaModelu(model, prefix, item) {
+      const korekta = (KOREKTY_MODELI[model] && KOREKTY_MODELI[model][item.suffix]) || {};
+      return {
+        id: prefix + "_" + item.suffix,
+        nazwa: korekta.nazwa || item.nazwa,
+        kat: korekta.kat || item.kat,
+        stan: korekta.stan || item.stan,
+        cena: korekta.cena !== undefined ? korekta.cena : item.cena
+      };
+    }
+
+    const BAZA_MODELI = {};
+    Object.keys(KOREKTY_MODELI).forEach((model, idx) => {
+      const prefix = "m" + idx;
+      BAZA_MODELI[model] = PODSTAWOWE_CZESCI.map((item) => czescDlaModelu(model, prefix, item));
+    });
+
+    function czystyStan() {
+      const modele = {};
+      Object.keys(BAZA_MODELI).forEach((m) => {
+        modele[m] = {
+          zaznaczone: {},
+          ilosci: {},
+          ceny: {},
+          wlasne: [],
+          dodatki: { rejestracja: "", lakier: "", wysylki: "", inne: "" }
+        };
+      });
+      return {
+        model: "Motor",
+        budzet: "",
+        kategoria: "all",
+        szukaj: "",
+        sort: "default",
+        tylkoWybrane: false,
+        notatki: "",
+        litry: 5,
+        proporcja: 30,
+        modele
+      };
+    }
+
+    let stan = (() => {
+      try {
+        const raw = localStorage.getItem(KLUCZ);
+        if (!raw) return czystyStan();
+        return Object.assign(czystyStan(), JSON.parse(raw));
+      } catch (e) {
+        return czystyStan();
+      }
+    })();
+
+    function zapisz() {
+      try {
+        localStorage.setItem(KLUCZ, JSON.stringify(stan));
+      } catch (e) {}
+    }
+
+    function daneModelu() {
+      if (!stan.modele[stan.model]) {
+        stan.modele[stan.model] = {
+          zaznaczone: {},
+          ilosci: {},
+          ceny: {},
+          wlasne: [],
+          dodatki: { rejestracja: "", lakier: "", wysylki: "", inne: "" }
+        };
+      }
+      return stan.modele[stan.model];
+    }
+
+    function wszystkieCzesci() {
+      const dm = daneModelu();
+      const bazowe = (BAZA_MODELI[stan.model] || []).map((c, i) => ({
+        ...c,
+        kolejnosc: i,
+        cena: dm.ceny[c.id] !== undefined ? Number(dm.ceny[c.id]) : c.cena
+      }));
+      const wlasne = (dm.wlasne || []).map((c, i) => ({
+        ...c,
+        kolejnosc: 500 + i,
+        cena: dm.ceny[c.id] !== undefined ? Number(dm.ceny[c.id]) : Number(c.cena || 0)
+      }));
+      return bazowe.concat(wlasne);
+    }
+
+    function policz() {
+      const dm = daneModelu();
+      const czesci = wszystkieCzesci();
+      let sumaCzesci = 0;
+      let ile = 0;
+      const wybraneLista = [];
+
+      czesci.forEach((c) => {
+        if (dm.zaznaczone[c.id]) {
+          const ilosc = Math.max(1, parseInt(dm.ilosci[c.id], 10) || 1);
+          const cena = Math.max(0, Number(c.cena) || 0);
+          const razem = ilosc * cena;
+          sumaCzesci += razem;
+          ile += 1;
+          wybraneLista.push({ ...c, ilosc, razem });
+        }
+      });
+
+      const d = dm.dodatki || {};
+      const r = Math.max(0, Number(d.rejestracja) || 0);
+      const l = Math.max(0, Number(d.lakier) || 0);
+      const w = Math.max(0, Number(d.wysylki) || 0);
+      const n = Math.max(0, Number(d.inne) || 0);
+      const sumaDodatkow = r + l + w + n;
+
+      const dodatkiLista = [];
+      if (r > 0) dodatkiLista.push({ nazwa: "Rejestracja / dokumenty / żółte tablice", kwota: r });
+      if (l > 0) dodatkiLista.push({ nazwa: "Lakierowanie / proszek", kwota: l });
+      if (w > 0) dodatkiLista.push({ nazwa: "Wysyłki", kwota: w });
+      if (n > 0) dodatkiLista.push({ nazwa: "Szlif / inne dodatki", kwota: n });
+
+      return {
+        sumaCzesci,
+        sumaDodatkow,
+        sumaCalkowita: sumaCzesci + sumaDodatkow,
+        ile: ile + dodatkiLista.length,
+        wybraneLista,
+        dodatkiLista
+      };
+    }
+
+    function odswiezGore() {
+      const w = policz();
+      document.getElementById("etykietaModel").textContent = stan.model;
+      document.getElementById("sumaCalkowita").textContent = w.sumaCalkowita + " zł";
+      document.getElementById("sumaCzesci").textContent = w.sumaCzesci + " zł";
+      document.getElementById("sumaDodatkow").textContent = w.sumaDodatkow + " zł";
+      document.getElementById("liczbaWybranych").textContent = String(w.ile);
+
+      const budzetInput = document.getElementById("budzetInput");
+      if (document.activeElement !== budzetInput) budzetInput.value = stan.budzet;
+
+      const b = Number(stan.budzet);
+      const info = document.getElementById("budzetInfo");
+      const pasek = document.getElementById("pasekBudzetu");
+
+      if (b > 0) {
+        const proc = Math.round((w.sumaCalkowita / b) * 100);
+        pasek.style.width = Math.min(100, Math.max(0, proc)) + "%";
+        if (w.sumaCalkowita <= b) {
+          pasek.style.backgroundColor = "#f2c94c";
+          info.style.color = "#4ade80";
+          info.textContent = "Zostało: " + (b - w.sumaCalkowita) + " zł (" + proc + "%)";
+        } else {
+          pasek.style.backgroundColor = "#ef4444";
+          info.style.color = "#fca5a5";
+          info.textContent = "Przekroczono o: " + (w.sumaCalkowita - b) + " zł (" + proc + "%)";
+        }
+      } else {
+        pasek.style.width = "0%";
+        info.style.color = "#e5be49";
+        info.textContent = "Wpisz budżet, aby policzyć limit";
+      }
+    }
+
+    function odswiezCzesci() {
+      const dm = daneModelu();
+      const kontener = document.getElementById("listaCzesci");
+      const fraza = (stan.szukaj || "").trim().toLowerCase();
+
+      let lista = wszystkieCzesci().filter((c) => {
+        const okKat = stan.kategoria === "all" || c.kat === stan.kategoria;
+        const okSzukaj = !fraza || c.nazwa.toLowerCase().includes(fraza) || c.kat.toLowerCase().includes(fraza);
+        const okWybrane = !stan.tylkoWybrane || Boolean(dm.zaznaczone[c.id]);
+        return okKat && okSzukaj && okWybrane;
+      });
+
+      if (stan.sort === "asc") lista.sort((a, b) => a.cena - b.cena);
+      else if (stan.sort === "desc") lista.sort((a, b) => b.cena - a.cena);
+      else if (stan.sort === "az") lista.sort((a, b) => a.nazwa.localeCompare(b.nazwa, "pl"));
+      else lista.sort((a, b) => a.kolejnosc - b.kolejnosc);
+
+      kontener.innerHTML = "";
+      if (lista.length === 0) {
+        kontener.innerHTML = '<div class="box"><p>Brak części dla wybranych filtrów.</p></div>';
+        return;
+      }
+
+      lista.forEach((c) => {
+        const zazn = Boolean(dm.zaznaczone[c.id]);
+        const il = Math.max(1, parseInt(dm.ilosci[c.id], 10) || 1);
+        const gmoto = "https://gmoto.pl/szukaj/?q=" + encodeURIComponent(stan.model + " " + c.nazwa);
+
+        const div = document.createElement("div");
+        div.className = "czesc" + (zazn ? " wybrana" : "");
+        div.innerHTML = `
+          <div class="czesc-gora">
+            <input type="checkbox" ${zazn ? "checked" : ""} data-cb="${c.id}" />
+            <div>
+              <div class="czesc-nazwa">${c.nazwa}</div>
+              <div class="czesc-info">${c.kat} • ${c.stan}${zazn ? " • Razem: " + (il * c.cena) + " zł" : ""}</div>
+            </div>
+          </div>
+          <div class="czesc-dol">
+            <div>
+              <label>Ilość (szt.)</label>
+              <input type="number" min="1" value="${il}" data-il="${c.id}" />
+            </div>
+            <div>
+              <label>Cena (zł)</label>
+              <input type="number" min="0" value="${c.cena}" data-pr="${c.id}" />
+            </div>
+            <div style="align-self: end;">
+              <a class="link-gmoto" href="${gmoto}" target="_blank" rel="noopener noreferrer">Sprawdź na G Moto</a>
+            </div>
+          </div>
+        `;
+        kontener.appendChild(div);
+      });
+
+      kontener.querySelectorAll("[data-cb]").forEach((el) => {
+        el.addEventListener("change", (e) => {
+          dm.zaznaczone[e.target.getAttribute("data-cb")] = e.target.checked;
+          zapisz();
+          odswiezGore();
+          odswiezCzesci();
+        });
+      });
+
+      kontener.querySelectorAll("[data-il]").forEach((el) => {
+        el.addEventListener("change", (e) => {
+          dm.ilosci[e.target.getAttribute("data-il")] = Math.max(1, parseInt(e.target.value, 10) || 1);
+          zapisz();
+          odswiezGore();
+          odswiezCzesci();
+        });
+      });
+
+      kontener.querySelectorAll("[data-pr]").forEach((el) => {
+        el.addEventListener("change", (e) => {
+          dm.ceny[e.target.getAttribute("data-pr")] = Math.max(0, Number(e.target.value) || 0);
+          zapisz();
+          odswiezGore();
+          odswiezCzesci();
+        });
+      });
+    }
+
+    function odswiezDodatki() {
+      const d = daneModelu().dodatki || {};
+      document.getElementById("kosztRejestracji").value = d.rejestracja || "";
+      document.getElementById("kosztLakieru").value = d.lakier || "";
+      document.getElementById("kosztWysylek").value = d.wysylki || "";
+      document.getElementById("kosztInne").value = d.inne || "";
+    }
+
+    function odswiezMieszanke() {
+      const l = Math.max(0, Number(stan.litry) || 0);
+      const p = Math.max(1, Number(stan.proporcja) || 30);
+      const ml = Math.round((l * 1000) / p);
+      document.getElementById("litryBenzyny").value = stan.litry;
+      document.getElementById("proporcjaOlej").value = String(stan.proporcja);
+      document.getElementById("wynikMieszanki").textContent =
+        "Na " + l + " L benzyny (1:" + p + ") potrzeba: " + ml + " ml oleju 2T";
+    }
+
+    function start() {
+      const selModel = document.getElementById("wyborModelu");
+      Object.keys(BAZA_MODELI).forEach((m) => {
+        const opt = document.createElement("option");
+        opt.value = m;
+        opt.textContent = m;
+        selModel.appendChild(opt);
+      });
+      selModel.value = stan.model;
+      selModel.addEventListener("change", (e) => {
+        stan.model = e.target.value;
+        zapisz();
+        odswiezWszystko();
+      });
+
+      document.getElementById("wyborKategorii").value = stan.kategoria;
+      document.getElementById("wyborKategorii").addEventListener("change", (e) => {
+        stan.kategoria = e.target.value;
+        zapisz();
+        odswiezCzesci();
+      });
+
+      document.getElementById("szukajInput").value = stan.szukaj;
+      document.getElementById("szukajInput").addEventListener("input", (e) => {
+        stan.szukaj = e.target.value;
+        zapisz();
+        odswiezCzesci();
+      });
+
+      document.getElementById("sortSelect").value = stan.sort;
+      document.getElementById("sortSelect").addEventListener("change", (e) => {
+        stan.sort = e.target.value;
+        zapisz();
+        odswiezCzesci();
+      });
+
+      document.getElementById("tylkoWybraneCheck").checked = stan.tylkoWybrane;
+      document.getElementById("tylkoWybraneCheck").addEventListener("change", (e) => {
+        stan.tylkoWybrane = e.target.checked;
+        zapisz();
+        odswiezCzesci();
+      });
+
+      document.getElementById("budzetInput").addEventListener("input", (e) => {
+        stan.budzet = e.target.value;
+        zapisz();
+        odswiezGore();
+      });
+
+      ["kosztRejestracji", "kosztLakieru", "kosztWysylek", "kosztInne"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", () => {
+          const dm = daneModelu();
+          dm.dodatki = {
+            rejestracja: document.getElementById("kosztRejestracji").value,
+            lakier: document.getElementById("kosztLakieru").value,
+            wysylki: document.getElementById("kosztWysylek").value,
+            inne: document.getElementById("kosztInne").value
+          };
+          zapisz();
+          odswiezGore();
+        });
+      });
+
+      document.getElementById("dodajWlasnaBtn").addEventListener("click", () => {
+        const nazwa = document.getElementById("wlasnaNazwa").value.trim();
+        const cena = Math.max(0, Number(document.getElementById("wlasnaCena").value) || 0);
+        const kat = document.getElementById("wlasnaKat").value;
+        const stanCzesci = document.getElementById("wlasnyStan").value;
+        if (!nazwa) return;
+
+        const dm = daneModelu();
+        const id = "wlasna_" + Date.now();
+        dm.wlasne.push({ id, nazwa, kat, stan: stanCzesci, cena });
+        dm.zaznaczone[id] = true;
+        dm.ilosci[id] = 1;
+        document.getElementById("wlasnaNazwa").value = "";
+        document.getElementById("wlasnaCena").value = "";
+        zapisz();
+        odswiezWszystko();
+      });
+
+      document.querySelectorAll(".zakladki button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pokazId = btn.getAttribute("data-pokaz");
+          document.querySelectorAll(".zakladki button").forEach((b) => b.classList.remove("aktywna"));
+          btn.classList.add("aktywna");
+          document.getElementById("sekcjaCzesci").classList.toggle("ukryte", pokazId !== "sekcjaCzesci");
+          document.getElementById("sekcjaDodatki").classList.toggle("ukryte", pokazId !== "sekcjaDodatki");
+          document.getElementById("sekcjaNarzedzia").classList.toggle("ukryte", pokazId !== "sekcjaNarzedzia");
+        });
+      });
+
+      const notatki = document.getElementById("notatkiInput");
+      notatki.value = stan.notatki;
+      notatki.addEventListener("input", (e) => {
+        stan.notatki = e.target.value;
+        zapisz();
+      });
+
+      document.getElementById("litryBenzyny").addEventListener("input", (e) => {
+        stan.litry = e.target.value;
+        zapisz();
+        odswiezMieszanke();
+      });
+
+      document.getElementById("proporcjaOlej").addEventListener("change", (e) => {
+        stan.proporcja = e.target.value;
+        zapisz();
+        odswiezMieszanke();
+      });
+
+      document.getElementById("kopiujBtn").addEventListener("click", () => {
+        const w = policz();
+        const linie = [
+          "Autor: Jakub Pazdur",
+          "Model: " + stan.model,
+          ...w.wybraneLista.map((x) => "- " + x.nazwa + " (x" + x.ilosc + "): " + x.razem + " zł"),
+          ...w.dodatkiLista.map((d) => "- " + d.nazwa + ": " + d.kwota + " zł"),
+          "RAZEM: " + w.sumaCalkowita + " zł"
+        ];
+        const tekst = linie.join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(tekst).catch(() => {});
+        }
+        alert("Skopiowano podsumowanie:\n\n" + tekst);
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        if (!confirm("Wyzerować cały kalkulator?")) return;
+        localStorage.removeItem(KLUCZ);
+        stan = czystyStan();
+        document.getElementById("wyborModelu").value = stan.model;
+        document.getElementById("wyborKategorii").value = stan.kategoria;
+        document.getElementById("szukajInput").value = stan.szukaj;
+        document.getElementById("sortSelect").value = stan.sort;
+        document.getElementById("tylkoWybraneCheck").checked = stan.tylkoWybrane;
+        document.getElementById("notatkiInput").value = stan.notatki;
+        odswiezWszystko();
+      });
+    }
+
+    function odswiezWszystko() {
+      odswiezGore();
+      odswiezCzesci();
+      odswiezDodatki();
+      odswiezMieszanke();
+    }
+
+    start();
+    odswiezWszystko();
+  </script>
+</body>
+</html>
